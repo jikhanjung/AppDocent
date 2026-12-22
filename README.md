@@ -4,15 +4,16 @@
 
 AppDocent is a proposed framework for building small, offline assistants that explain how to use an application. The host app provides the current screen and any relevant diagnostics. The assistant uses that context to find a verified explanation and offer a useful next step.
 
-**Status** — Early prototype. A small Python engine answers one demo question from made-up Modan2 diagnostics. It is not connected to Modan2, and no model has been trained.
+**Status** — Early prototype. A small Python engine answers a few reviewed topics from made-up Modan2 diagnostics and quotes the Modan2 manual for other questions. It is not connected to Modan2, and no model has been trained.
 
 ## Try it
 
 ```bash
 pip install -e '.[dev]'
 pytest
-python -m appdocent check examples/modan2/bundle
-python -m appdocent eval examples/modan2/bundle examples/modan2/dev_questions.json
+# ../Modan2 is a checkout of Modan2 at the commit named in examples/modan2/source/manifest.json
+python -m appdocent build ../Modan2 examples/modan2/source --out docent_bundle
+python -m appdocent eval docent_bundle examples/modan2/dev_questions.json
 ```
 
 ## First experiment

@@ -1,6 +1,6 @@
 # Modan2에서 시작하는 오프라인 내장형 도움말 개발 계획
 
-2026-12-22 · 설계안 v0.5 · 첫 대상은 Modan2 데스크톱, 두 번째 후보는 Notavela
+2026-12-22 · 설계안 v0.6 · 첫 대상은 Modan2 데스크톱, 두 번째 후보는 Notavela
 
 ## 1. 첫 데모와 연구 질문
 
@@ -38,7 +38,7 @@
 | [ModanController.py](https://github.com/jikhanjung/Modan2/blob/main/ModanController.py#L1613-L1662) | 일반 분석의 검증 경로에서 진단 종류와 값을 노출. 기존 오류 메시지와 동작 보존 |
 | [사용자 안내서](https://github.com/jikhanjung/Modan2/blob/main/docs/manual/user_guide.rst#L343-L369) | Add Missing, Insert Missing, Show Estimated 조작과 의미를 검수하는 기준 |
 | [문제 해결 문서](https://github.com/jikhanjung/Modan2/blob/main/docs/manual/troubleshooting.rst) | 증상별 질문과 사람들이 혼동하기 쉬운 표현 수집. 실제 오류 문구(예: `Landmark N is missing in every object`)와 해결책이 데모 상황 A~C와 대응 |
-| [매뉴얼 한국어 번역](https://github.com/jikhanjung/Modan2/tree/main/docs/manual/locale/ko/LC_MESSAGES) | 문단별 영한 대응 약 1,800개. 2층 색인의 한국어 본문, UI 명칭 대응표(예: 결측 삽입 ↔ Insert Missing), 한영 혼용 동의어 추출 |
+| [매뉴얼 한국어 번역](https://github.com/jikhanjung/Modan2/tree/main/docs/manual/locale/ko/LC_MESSAGES) | 문단별 영한 대응 1,828개, `334f153` 기준 누락 없음. 2층 색인의 한국어 본문, UI 명칭 대응표(예: 결측 삽입 ↔ Insert Missing), 한영 혼용 동의어 추출 |
 
 **검증 경로를 구분해야 한다.** 일반 분석의 사전 검사에는 표본 5개 조건이 있고 [내부 정렬 전 검사](https://github.com/jikhanjung/Modan2/blob/main/ModanController.py#L1143-L1155)에는 2개 조건이 있다. 숫자만 추출해 전역 규칙으로 저장하면 잘못된 답변을 만들 수 있다. 실제 호출 경로, 버전, 경고 종류를 함께 저장한다. 결측 번호는 내부 인덱스에서 화면 번호로 한 번만 변환하고, 일부 좌표만 전부 누락된 경우는 해당 축을 확인하기 전까지 점 전체가 없다고 단정하지 않는다.
 
@@ -57,12 +57,12 @@
 | 층 | 내용 | 답변 방식 |
 |---|---|---|
 | 1층: 검수 주제 | 4장에서 고른 30개 주제. 근거, 필요 상태, 허용 답변, 금지할 추론을 사람이 확인 | 앱 상태에 따라 조건별 답변과 이동 버튼 제공 |
-| 2층: 매뉴얼 절 | 사용자 대상 매뉴얼 6개 문서(`user_guide`, `quick_start`, `troubleshooting`, `faq`, `advanced_features`, `installation`)를 절 단위로 나눈 약 230개 절. 영문 원문과 한국어 번역을 짝지어 색인 | 해당 절을 표시 언어로 인용하고 매뉴얼 위치를 알려 줌. 요약하거나 상태에 맞춰 바꿔 말하지 않음 |
+| 2층: 매뉴얼 절 | 사용자 대상 매뉴얼 6개 문서(`user_guide`, `quick_start`, `troubleshooting`, `faq`, `advanced_features`, `installation`)를 절 단위로 나눈 190개 절(본문이 있는 절만). 영문 원문과 한국어 번역을 짝지어 색인 | 해당 절을 표시 언어로 인용하고 매뉴얼 위치를 알려 줌. 요약하거나 상태에 맞춰 바꿔 말하지 않음 |
 
-- 1층 후보가 충분히 확실하면 1층으로 답한다. 1층은 맞지 않지만 2층 절이 확실하면 “매뉴얼의 해당 부분입니다”라고 밝히고 인용한다. 둘 다 아니면 되묻거나 확인할 수 없다고 밝힌다. 두 층의 기준 점수는 개발용 문항으로 정한다.
+- 1층 후보가 충분히 확실하면 1층으로 답한다. 1층은 맞지 않지만 2층 절이 확실하면 “매뉴얼의 해당 부분입니다”라고 밝히고 인용한다. 둘 다 아니면 되묻거나 확인할 수 없다고 밝힌다. 2층 절이 질문에 뚜렷하게 더 잘 맞으면 1층보다 2층을 쓴다. 두 층의 기준 점수는 개발용 문항으로 정한다.
 - 2층 답변에는 앱 상태를 섞지 않고 표본 이동 버튼도 붙이지 않는다.
 - 매뉴얼은 실험용으로 고정한 Modan2 커밋에서 가져와 앱과 버전을 맞춘다. 코드와 다르다고 확인된 절은 묶음에서 빼거나 경고를 붙인다. `developer_guide`는 일반 사용자 질문의 대상이 아니므로 제외한다.
-- 2026-12-21 커밋 기준으로 6개 문서의 영문 원문은 약 129KB, 영문 rst와 한국어 po 파일을 합쳐 gzip으로 압축하면 약 153KB다. 색인을 만들면 크기가 달라지므로 배포 크기는 5장 기준대로 따로 측정한다.
+- 2026-12-21 커밋 기준으로 6개 문서의 영문 원문은 약 129KB, 영문 rst와 한국어 po 파일을 합쳐 gzip으로 압축하면 약 153KB다. 여기서 만든 묶음은 393KB, 압축하면 103KB다.
 
 ### 앱과 공통 모듈 사이의 데이터 예시
 
@@ -76,7 +76,7 @@
 
 ### 앱 내장 방식
 
-AppDocent의 실행 모듈은 대상 앱의 언어에 맞춰 만든다. 앱 사이에 공유하는 것은 도움말 묶음 형식, ONNX 모델, 테스트 사례다. 첫 대상인 Modan2는 Python 앱이므로 실행 모듈도 Python으로 만든다. 검색은 Modan2에 이미 있는 numpy와 scipy로 처리하고, 모델 추론은 ONNX Runtime의 Python 패키지로 처리한다. 아래 파일명과 명령은 새로 제안한 것이다.
+AppDocent의 실행 모듈은 대상 앱의 언어에 맞춰 만든다. 앱 사이에 공유하는 것은 도움말 묶음 형식, ONNX 모델, 테스트 사례다. 첫 대상인 Modan2는 Python 앱이므로 실행 모듈도 Python으로 만든다. 검색은 표준 라이브러리만으로 처리하고, 모델 추론은 ONNX Runtime의 Python 패키지로 처리한다. 아래 파일명과 명령은 새로 제안한 것이다.
 
 | 구성 | 위치 | 역할 |
 |---|---|---|
@@ -85,7 +85,7 @@ AppDocent의 실행 모듈은 대상 앱의 언어에 맞춰 만든다. 앱 사�
 | Modan2 어댑터 | Modan2 저장소 | 진단 수집, PyQt5 질문 패널, 표본 열기, 표시 언어 연결 |
 | 검수 주제 원본 | Modan2 저장소 (예: `docs/docent/`) | 앱 코드·매뉴얼과 같은 커밋에서 버전 관리 |
 
-도움말 묶음 `docent_bundle/`은 `manifest.json`(앱 버전, Modan2 커밋, 파일 해시), `topics.json`(1층), `sections.jsonl`(2층), `terms.json`(UI 명칭), `synonyms.json`(검색용 동의어), `tfidf.npz`로 구성한다. C를 채택하면 INT8로 양자화한 `encoder.onnx`와 어휘 파일을 더한다. 모델을 쓰지 않는 A와 B에는 ONNX Runtime이 필요 없으므로, 런타임은 모델을 채택할 때 Modan2 의존성에 넣는다. 글자 정규화와 토큰화 규칙은 언어마다 결과가 달라지기 쉬우므로, 입력과 기대 토큰을 테스트 사례로 묶음 형식에 포함한다.
+도움말 묶음 `docent_bundle/`은 `manifest.json`(앱 버전, Modan2 커밋, 파일 해시), `topics.json`(1층), `sections.jsonl`(2층), `terms.json`(UI 명칭), `synonyms.json`(검색용 동의어)으로 구성한다. 검색 색인은 묶음을 읽을 때 만든다. 개발 PC에서 0.3초 정도라 파일로 저장하지 않는다. C를 채택하면 INT8로 양자화한 `encoder.onnx`와 어휘 파일을 더한다. 모델을 쓰지 않는 A와 B에는 ONNX Runtime이 필요 없으므로, 런타임은 모델을 채택할 때 Modan2 의존성에 넣는다. 글자 정규화와 토큰화 규칙은 언어마다 결과가 달라지기 쉬우므로, 입력과 기대 토큰을 테스트 사례로 묶음 형식에 포함한다.
 
 ONNX Runtime 1.32.0의 Python 3.12용 wheel을 확인한 크기는 다음과 같다. 의존 패키지(protobuf, flatbuffers, packaging)는 제외한 값이다.
 

@@ -15,7 +15,7 @@ QUESTION = "왜 자동으로 안 채워져?"
 
 @pytest.fixture(scope="module")
 def docent():
-    return Docent.load(ROOT / "examples/modan2/bundle")
+    return Docent.load(ROOT / "examples/modan2/source")
 
 
 def ask(docent, case, question=QUESTION, **changes):

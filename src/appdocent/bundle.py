@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -23,22 +24,34 @@ class BundleError(ValueError):
 
 
 class Bundle:
-    def __init__(self, manifest: dict, topics: list[dict], diagnostics: dict, terms: dict, synonyms: dict):
+    def __init__(
+        self, manifest: dict, topics: list[dict], diagnostics: dict, terms: dict, synonyms: dict, sections: list[dict]
+    ):
         self.manifest = manifest
         self.topics = topics
         self.diagnostics = diagnostics
         self.terms = terms
         self.synonyms = synonyms
+        self.sections = {s["id"]: s for s in sections}
         self._validate()
 
     @classmethod
     def load(cls, path: str | Path) -> Bundle:
         root = Path(path)
-        manifest, topics, terms, synonyms = (
+        manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        for name, digest in manifest.get("files", {}).items():
+            file = root / name
+            if not file.exists() or hashlib.sha256(file.read_bytes()).hexdigest() != digest:
+                raise BundleError(f"{name} is missing or damaged")
+        topics, terms, synonyms = (
             json.loads((root / name).read_text(encoding="utf-8"))
-            for name in ("manifest.json", "topics.json", "terms.json", "synonyms.json")
+            for name in ("topics.json", "terms.json", "synonyms.json")
         )
-        return cls(manifest, topics["topics"], topics["diagnostics"], terms, synonyms)
+        # The reviewed source of a bundle has no sections yet; ``build`` adds them.
+        path = root / "sections.jsonl"
+        lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+        sections = [json.loads(line) for line in lines]
+        return cls(manifest, topics["topics"], topics["diagnostics"], terms, synonyms, sections)
 
     def term(self, name: str, lang: str) -> str:
         """A UI name as the app shows it; the source name when untranslated."""
@@ -60,6 +73,8 @@ class Bundle:
             if where in seen:
                 raise BundleError(f"duplicate topic {where!r}")
             seen.add(where)
+            if self.sections and any(s["id"] not in self.sections for s in topic["sources"]):
+                raise BundleError(f"{where}: a source names a section that is not in the bundle")
             if not topic.get("examples") or not topic.get("sources"):
                 raise BundleError(f"{where}: a topic needs examples and sources")
             if ("text" in topic) == ("cases" in topic):

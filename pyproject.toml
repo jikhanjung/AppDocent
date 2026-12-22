@@ -11,7 +11,8 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest"]
+build = ["docutils>=0.21", "polib>=1.2"]
+dev = ["appdocent[build]", "pytest"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/appdocent"]

@@ -94,15 +94,9 @@ def main():
     import MdModel
 
     commit = subprocess.check_output(["git", "-C", str(modan2), "rev-parse", "HEAD"], text=True).strip()
-    pinned = json.loads((HERE / "bundle" / "manifest.json").read_text(encoding="utf-8"))["app_commit"]
+    pinned = json.loads((HERE / "source" / "manifest.json").read_text(encoding="utf-8"))["reviewed_commit"]
     if commit != pinned:
-        sys.exit(f"Modan2 is at {commit}, but the bundle was reviewed against {pinned}")
-
-    topics = json.loads((HERE / "bundle" / "topics.json").read_text(encoding="utf-8"))["topics"]
-    for source in (s for t in topics for s in t["sources"]):
-        lines = (modan2 / source["file"]).read_text(encoding="utf-8").splitlines()
-        if not any(a == source["section"] and len(set(b)) == 1 and len(b) >= len(a) for a, b in zip(lines, lines[1:])):
-            sys.exit(f"no section {source['section']!r} in {source['file']}")
+        sys.exit(f"Modan2 is at {commit}, but the topics were reviewed against {pinned}")
 
     cases = {}
     for name, (objects, dimension) in datasets().items():

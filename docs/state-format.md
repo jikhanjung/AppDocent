@@ -42,6 +42,17 @@
 - 형식이 틀리면 `StateError`를 낸다. 묶음이 모르는 진단이거나 필요한 값이 빠졌으면 오류를 내지 않고 진단이 없는 것처럼 되묻는다.
 - 답에는 질문 당시의 `dataset_ref`와 `revision`이 들어 있다. 앱은 답을 표시하기 전과 동작을 실행하기 전에 현재 값과 비교한다.
 
+## 답의 종류
+
+| `kind` | 앱이 할 일 |
+|---|---|
+| `answer` | 검수된 답. `render(name_of)`로 표시하고 `actions`를 버튼으로 보여 준다 |
+| `manual` | 매뉴얼 인용. `section_title`과 `blocks`를 그대로 보여 준다. 앱 상태를 쓰지 않으며 동작 버튼이 없다. `options`는 함께 볼 만한 절이다 |
+| `clarify` | 되묻기. `options`를 고를 수 있게 보여 준다 |
+| `unknown` | 근거 없음. 매뉴얼 열기를 제공한다 |
+
+사용자가 고른 `option`에 `topic`이 있으면 `answer_topic`, `section`이 있으면 `quote_section`을 부른다.
+
 ## Modan2 진단
 
 진단마다 필요한 값은 묶음의 `topics.json`에 선언한다.

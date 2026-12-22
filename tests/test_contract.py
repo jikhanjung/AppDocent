@@ -10,7 +10,7 @@ from appdocent import Bundle, BundleError, Docent, State, StateError
 from appdocent.__main__ import main
 
 ROOT = Path(__file__).parent.parent
-BUNDLE = ROOT / "examples/modan2/bundle"
+BUNDLE = ROOT / "examples/modan2/source"
 STATE = json.loads((ROOT / "tests/fixtures/modan2_states.json").read_text(encoding="utf-8"))["cases"][
     "fewer_landmarks"
 ]["state"]
@@ -40,7 +40,7 @@ def broken(edit):
     bundle = Bundle.load(BUNDLE)
     topics = copy.deepcopy(bundle.topics)
     edit(topics[0])
-    return Bundle(bundle.manifest, topics, bundle.diagnostics, bundle.terms, bundle.synonyms)
+    return Bundle(bundle.manifest, topics, bundle.diagnostics, bundle.terms, bundle.synonyms, [])
 
 
 @pytest.mark.parametrize(
@@ -67,4 +67,4 @@ def test_command_line(tmp_path, capsys):
     assert main(["ask", str(BUNDLE), "왜 자동으로 안 채워져?", "--state", str(path)]) == 0
     assert "local:2의 랜드마크 칸은 11개" in capsys.readouterr().out
     assert main(["eval", str(BUNDLE), str(ROOT / "examples/modan2/dev_questions.json")]) == 0
-    assert "in scope" in capsys.readouterr().out
+    assert "covered: first" in capsys.readouterr().out

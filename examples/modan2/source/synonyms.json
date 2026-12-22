@@ -1,0 +1,166 @@
+{
+  "missing": [
+    "결측",
+    "누락",
+    "빠진",
+    "빠졌",
+    "빠뜨",
+    "빼먹",
+    "빼놓",
+    "건너뛰",
+    "건너뛴",
+    "건너뛰었",
+    "없는점",
+    "빈점",
+    "missing"
+  ],
+  "estimate": [
+    "추정",
+    "채워",
+    "채우",
+    "메꾸",
+    "메꿔",
+    "메우",
+    "계산해주",
+    "estimate"
+  ],
+  "automatic": [
+    "자동",
+    "알아서",
+    "저절로",
+    "automatic"
+  ],
+  "middle": [
+    "중간",
+    "가운데",
+    "사이에"
+  ],
+  "insert": [
+    "삽입",
+    "끼워",
+    "끼우",
+    "insert"
+  ],
+  "shifted": [
+    "밀렸",
+    "밀려",
+    "밀리",
+    "어긋"
+  ],
+  "hollow_circle": [
+    "동그라미",
+    "빈원",
+    "빈원으로",
+    "속이빈",
+    "속빈",
+    "circle"
+  ],
+  "grouping": [
+    "그룹",
+    "집단",
+    "group"
+  ],
+  "pca": [
+    "pca",
+    "주성분"
+  ],
+  "sentinel": [
+    "-999",
+    "마이너스999"
+  ],
+  "specimen": [
+    "개체",
+    "객체",
+    "표본",
+    "object",
+    "specimen"
+  ],
+  "import": [
+    "가져오",
+    "불러오",
+    "불러왔",
+    "열기",
+    "import"
+  ],
+  "export": [
+    "내보내",
+    "export"
+  ],
+  "save": [
+    "저장"
+  ],
+  "delete": [
+    "삭제",
+    "지우",
+    "지우기",
+    "제거",
+    "없애",
+    "delete",
+    "remove"
+  ],
+  "color": [
+    "색",
+    "color",
+    "colour"
+  ],
+  "name": [
+    "이름",
+    "name"
+  ],
+  "install": [
+    "설치",
+    "install"
+  ],
+  "dataset": [
+    "데이터셋",
+    "dataset"
+  ],
+  "image": [
+    "이미지",
+    "사진",
+    "image"
+  ],
+  "language": [
+    "언어",
+    "language"
+  ],
+  "zoom": [
+    "확대",
+    "축소",
+    "zoom"
+  ],
+  "black_screen": [
+    "까맣",
+    "검은화면",
+    "검정화면",
+    "blackscreen"
+  ],
+  "calibration": [
+    "캘리브레이션",
+    "보정",
+    "calibration"
+  ],
+  "wireframe": [
+    "와이어프레임",
+    "wireframe"
+  ],
+  "backup": [
+    "백업",
+    "backup"
+  ],
+  "update": [
+    "업데이트",
+    "update"
+  ],
+  "graph": [
+    "그래프",
+    "플롯",
+    "차트",
+    "plot"
+  ],
+  "spreadsheet": [
+    "엑셀",
+    "excel",
+    "csv"
+  ]
+}

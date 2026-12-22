@@ -43,12 +43,12 @@
       ],
       "sources": [
         {
-          "file": "docs/manual/user_guide.rst",
-          "section": "Missing Landmarks"
+          "id": "user_guide/working-with-objects/missing-landmarks",
+          "sha": "bd5e7dcad038e1ad"
         },
         {
-          "file": "docs/manual/user_guide.rst",
-          "section": "Handling Missing Landmarks"
+          "id": "user_guide/statistical-analysis/handling-missing-landmarks",
+          "sha": "ca6190c518e019cc"
         }
       ],
       "cases": [
@@ -150,8 +150,8 @@
       ],
       "sources": [
         {
-          "file": "docs/manual/user_guide.rst",
-          "section": "Missing Landmarks"
+          "id": "user_guide/working-with-objects/missing-landmarks",
+          "sha": "bd5e7dcad038e1ad"
         }
       ],
       "text": "건너뛴 자리 바로 다음 점의 행을 선택하세요. 버튼이 [{ui:Insert Missing}]으로 바뀌고, 누르면 선택한 행 앞에 빈 칸이 들어갑니다. 행을 선택하지 않으면 [{ui:Add Missing}] 버튼이 맨 끝에 빈 칸을 추가합니다."
@@ -167,8 +167,8 @@
       ],
       "sources": [
         {
-          "file": "docs/manual/user_guide.rst",
-          "section": "Missing Landmarks"
+          "id": "user_guide/working-with-objects/missing-landmarks",
+          "sha": "bd5e7dcad038e1ad"
         }
       ],
       "text": "직접 찍은 점이 아닙니다. 속이 빈 동그라미는 빠진 랜드마크의 추정 위치입니다. [{ui:Show Estimated}] 체크를 끄면 숨길 수 있습니다."
@@ -184,8 +184,8 @@
       ],
       "sources": [
         {
-          "file": "docs/manual/troubleshooting.rst",
-          "section": "PCA/CVA/MANOVA Fails"
+          "id": "troubleshooting/analysis-errors/pca-cva-manova-fails",
+          "sha": "13da4d2a56c0e01a"
         }
       ],
       "text": "그룹은 필요 없습니다. 변수가 없는 데이터셋은 PCA만 계산합니다. CVA와 MANOVA에는 그룹 변수가 필요합니다. 어느 분석이든 랜드마크가 있는 개체가 5개 이상 있어야 합니다."
@@ -201,8 +201,8 @@
       ],
       "sources": [
         {
-          "file": "docs/manual/user_guide.rst",
-          "section": "Importing Landmark Files"
+          "id": "user_guide/importing-data/importing-landmark-files",
+          "sha": "ee6646b3f55dd1f0"
         }
       ],
       "text": "-999는 기록하지 않은 좌표를 나타내는 관례입니다. 가져올 파일에 -999가 있으면 Modan2가 결측 랜드마크로 처리할지 묻습니다. 실제 좌표가 아니라면 결측으로 처리하세요."

@@ -16,6 +16,7 @@
 
 ## 작업 기록
 
+- [jikhanjung 005: 매뉴얼 색인과 build 명령](20261222_jikhanjung_005_manual_index.md)
 - [jikhanjung 004: 상태 형식 v1과 첫 엔진](20261222_jikhanjung_004_first_engine.md)
 - [jikhanjung 003: 대상 앱별 언어와 ONNX Runtime](20261222_jikhanjung_003_onnx_runtime.md)
 - [jikhanjung 002: 저장소 기본 환경](20261222_jikhanjung_002_repo_setup.md)
