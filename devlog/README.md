@@ -16,6 +16,7 @@
 
 ## 작업 기록
 
+- [jikhanjung 006: Modan2 진단 기록과 연결 확인](20261222_jikhanjung_006_modan2_diagnostics.md)
 - [jikhanjung 005: 매뉴얼 색인과 build 명령](20261222_jikhanjung_005_manual_index.md)
 - [jikhanjung 004: 상태 형식 v1과 첫 엔진](20261222_jikhanjung_004_first_engine.md)
 - [jikhanjung 003: 대상 앱별 언어와 ONNX Runtime](20261222_jikhanjung_003_onnx_runtime.md)

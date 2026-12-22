@@ -27,15 +27,16 @@ def ask(docent, case, question=QUESTION, **changes):
 def test_fewer_landmarks_names_the_object_and_says_insert(docent):
     answer, text = ask(docent, "fewer_landmarks")
     assert answer.kind == "answer"
-    assert text.startswith("B의 랜드마크 칸은 11개로, 기준인 첫 개체 A의 12개보다 적습니다.")
+    assert text.startswith("B의 랜드마크 칸은 11개로, 비교 기준인 A의 12개보다 적습니다.")
     assert "[결측 삽입]" in text
     assert [(a.id, a.ref) for a in answer.actions] == [("open_object", "local:2")]
 
 
-def test_more_landmarks_does_not_say_insert(docent):
+def test_more_landmarks_suggests_insert_only_for_the_reference(docent):
     _, text = ask(docent, "more_landmarks")
     assert "13개로" in text and "많습니다" in text
-    assert "결측 삽입" not in text
+    assert "B에 점이 더 찍혔다면 남는 점을 지우고" in text
+    assert "A 쪽 그 자리에 [결측 삽입]" in text
 
 
 def test_missing_everywhere_gives_the_displayed_number(docent):

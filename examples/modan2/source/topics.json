@@ -63,7 +63,7 @@
             "id": "open_object",
             "ref": "object_ref"
           },
-          "text": "{object_ref}의 랜드마크 칸은 {found}개로, 기준인 첫 개체 {reference_ref}의 {expected}개보다 적습니다. 칸 수가 다르면 자동 추정을 시작하지 않습니다. 먼저 어디서 순서가 어긋났는지 확인하세요. 중간에 한 점을 건너뛰었다면 바로 다음 점의 행을 선택하고 [{ui:Insert Missing}] 버튼을 누르세요."
+          "text": "{object_ref}의 랜드마크 칸은 {found}개로, 비교 기준인 {reference_ref}의 {expected}개보다 적습니다. 칸 수가 다르면 자동 추정을 시작하지 않습니다. 먼저 어디서 순서가 어긋났는지 확인하세요. 중간에 한 점을 건너뛰었다면 바로 다음 점의 행을 선택하고 [{ui:Insert Missing}] 버튼을 누르세요."
         },
         {
           "when": {
@@ -76,7 +76,7 @@
             "id": "open_object",
             "ref": "object_ref"
           },
-          "text": "{object_ref}의 랜드마크 칸은 {found}개로, 기준인 첫 개체 {reference_ref}의 {expected}개보다 많습니다. 칸 수가 다르면 자동 추정을 시작하지 않습니다. 두 개체를 비교해, 한쪽에 점이 더 찍혔는지 첫 개체에서 점을 건너뛰었는지 먼저 확인하세요."
+          "text": "{object_ref}의 랜드마크 칸은 {found}개로, 비교 기준인 {reference_ref}의 {expected}개보다 많습니다. 칸 수가 다르면 자동 추정을 시작하지 않습니다. Modan2는 랜드마크가 있는 첫 개체를 기준으로 삼으므로 기준 쪽이 틀렸을 수도 있습니다. 두 개체를 비교해서, {object_ref}에 점이 더 찍혔다면 남는 점을 지우고, {reference_ref}에서 점을 건너뛰었다면 {reference_ref} 쪽 그 자리에 [{ui:Insert Missing}] 버튼으로 빈 칸을 넣으세요."
         },
         {
           "when": {
