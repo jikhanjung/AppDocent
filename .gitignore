@@ -1,0 +1,33 @@
+# shared guides: local symlink to ../devdocs/guides (devdocs is private)
+.guides
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python (the project venv lives at ~/venv/AppDocent, outside the repo)
+.venv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Generated help bundles, training data and model weights
+docent_bundle/
+data/
+*.npz
+*.safetensors
+*.pt
+*.onnx
+
+*.log
+.DS_Store
+.claude/settings.local.json

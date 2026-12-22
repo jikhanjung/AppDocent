@@ -1,0 +1,21 @@
+# devlog 색인
+
+작업의 배경, 결정, 확인한 결과와 남은 일을 기록한다. 현재 유효한 설계는 `docs/`에 두고 여기서는 링크한다.
+
+## 파일명 규칙
+
+- 작업 기록: `YYYYMMDD_{author}_{nnn}_{title}.md`, 작성자마다 001부터
+- 계획: `YYYYMMDD_{author}_P{nn}_{title}.md`, 작성자마다 P01부터
+- `author`는 GitHub 계정 이름의 소문자, `title`은 영문 snake_case
+- 다른 기록은 링크나 "jikhanjung 001"처럼 작성자와 번호로 가리킨다.
+- 새 파일은 이 색인에 추가한다.
+
+## 계획
+
+- [Modan2 실험 및 개발 계획](../docs/Modan2_Embedded_Assistant_Plan.md): 이 규칙을 정하기 전에 쓴 계획. `docs/`에서 계속 갱신한다.
+
+## 작업 기록
+
+- [jikhanjung 003: 대상 앱별 언어와 ONNX Runtime](20261222_jikhanjung_003_onnx_runtime.md)
+- [jikhanjung 002: 저장소 기본 환경](20261222_jikhanjung_002_repo_setup.md)
+- [jikhanjung 001: 매뉴얼 검색 구조와 Modan2 내장 방식](20261222_jikhanjung_001_manual_rag_and_embedding.md)

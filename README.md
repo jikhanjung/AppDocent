@@ -18,8 +18,11 @@ A specimen with a skipped landmark row needs different guidance from a dataset w
 
 - Compare text retrieval with and without application state.
 - Test whether a small language model improves answers to Korean and mixed Korean–English questions.
-- Measure answer accuracy, response time, and the total increase in installed size. The initial target is 30 MB or less on a CPU-only desktop.
+- Measure answer accuracy, response time, and installed size on a CPU-only desktop. The initial target is 30 MB or less for the help bundle, including model weights. ONNX Runtime is measured separately.
 
 ## Documentation
 
-[Modan2 실험 및 개발 계획 (한국어)](docs/Modan2_Embedded_Assistant_Plan.md)
+- [Modan2 실험 및 개발 계획 (한국어)](docs/Modan2_Embedded_Assistant_Plan.md)
+- [Development log (Korean)](devlog/README.md)
+- [Current state](HANDOFF.md) and [open items](TODOs.md) (Korean)
+- [Contributor and agent instructions](CLAUDE.md) (Korean)
