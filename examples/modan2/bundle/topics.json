@@ -1,0 +1,211 @@
+{
+  "diagnostics": {
+    "landmark_count_mismatch": {
+      "object_ref": "ref",
+      "reference_ref": "ref",
+      "expected": "int",
+      "found": "int",
+      "direction": [
+        "fewer",
+        "more"
+      ]
+    },
+    "unimputable_landmarks": {
+      "landmarks": "ints",
+      "coverage": [
+        "whole",
+        "partial"
+      ]
+    },
+    "unfittable_objects": {
+      "object_refs": "refs",
+      "first_object_ref": "ref",
+      "recorded": "ints",
+      "required": "int",
+      "dimension": "int",
+      "offenders": [
+        "one",
+        "many"
+      ]
+    }
+  },
+  "topics": [
+    {
+      "id": "missing_not_estimated",
+      "title": "빠진 랜드마크가 자동으로 채워지지 않는 이유",
+      "examples": [
+        "빠진 점은 자동으로 채워 준다면서 왜 안 돼?",
+        "결측 랜드마크가 왜 추정되지 않나요?",
+        "누락된 랜드마크 자동 추정이 안 돼요",
+        "missing landmark 추정이 안 되는 이유가 뭐야",
+        "왜 빈 점을 알아서 계산해 주지 않아?",
+        "Why can't Modan2 estimate my missing landmarks?"
+      ],
+      "sources": [
+        {
+          "file": "docs/manual/user_guide.rst",
+          "section": "Missing Landmarks"
+        },
+        {
+          "file": "docs/manual/user_guide.rst",
+          "section": "Handling Missing Landmarks"
+        }
+      ],
+      "cases": [
+        {
+          "when": {
+            "diagnostic": "landmark_count_mismatch",
+            "values": {
+              "direction": "fewer"
+            }
+          },
+          "action": {
+            "id": "open_object",
+            "ref": "object_ref"
+          },
+          "text": "{object_ref}의 랜드마크 칸은 {found}개로, 기준인 첫 개체 {reference_ref}의 {expected}개보다 적습니다. 칸 수가 다르면 자동 추정을 시작하지 않습니다. 먼저 어디서 순서가 어긋났는지 확인하세요. 중간에 한 점을 건너뛰었다면 바로 다음 점의 행을 선택하고 [{ui:Insert Missing}] 버튼을 누르세요."
+        },
+        {
+          "when": {
+            "diagnostic": "landmark_count_mismatch",
+            "values": {
+              "direction": "more"
+            }
+          },
+          "action": {
+            "id": "open_object",
+            "ref": "object_ref"
+          },
+          "text": "{object_ref}의 랜드마크 칸은 {found}개로, 기준인 첫 개체 {reference_ref}의 {expected}개보다 많습니다. 칸 수가 다르면 자동 추정을 시작하지 않습니다. 두 개체를 비교해, 한쪽에 점이 더 찍혔는지 첫 개체에서 점을 건너뛰었는지 먼저 확인하세요."
+        },
+        {
+          "when": {
+            "diagnostic": "unimputable_landmarks",
+            "values": {
+              "coverage": "whole"
+            }
+          },
+          "text": "랜드마크 {landmarks}번을 기록한 개체가 하나도 없어서 위치를 추정할 근거가 없습니다. 그 점을 확인할 수 있는 개체 하나 이상에 실제 좌표를 기록하세요."
+        },
+        {
+          "when": {
+            "diagnostic": "unimputable_landmarks",
+            "values": {
+              "coverage": "partial"
+            }
+          },
+          "text": "랜드마크 {landmarks}번에 모든 개체에서 값이 빠진 좌표가 있어 추정할 수 없습니다. 점 전체가 빠진 것은 아닐 수 있으니, 좌표 표에서 비어 있는 칸을 확인하고 하나 이상의 개체에 실제 값을 기록하세요."
+        },
+        {
+          "when": {
+            "diagnostic": "unfittable_objects",
+            "values": {
+              "offenders": "one"
+            }
+          },
+          "action": {
+            "id": "open_object",
+            "ref": "first_object_ref"
+          },
+          "text": "{object_refs}에 좌표가 모두 기록된 랜드마크는 {recorded}개입니다. {dimension}D 데이터에서 빠진 점을 추정하려면 개체마다 최소 {required}개가 필요합니다. 확인할 수 있는 점을 더 기록하세요."
+        },
+        {
+          "when": {
+            "diagnostic": "unfittable_objects",
+            "values": {
+              "offenders": "many"
+            }
+          },
+          "text": "다음 개체는 좌표가 모두 기록된 랜드마크가 너무 적습니다: {object_refs}. {dimension}D 데이터에서 빠진 점을 추정하려면 개체마다 최소 {required}개가 필요합니다. 각 개체에 확인할 수 있는 점을 더 기록하세요."
+        }
+      ],
+      "ask": {
+        "text": "지금 확인할 수 있는 진단 정보가 없습니다. 분석할 때 어떤 경고가 나왔나요?",
+        "options": [
+          {
+            "label": "개체마다 랜드마크 개수가 다르다는 경고",
+            "text": "경고에 나온 개체를 열어 어디서 순서가 어긋났는지 확인하세요. 점을 건너뛴 자리에는 [{ui:Insert Missing}] 버튼으로 빈 칸을 넣습니다."
+          },
+          {
+            "label": "어떤 랜드마크가 모든 개체에서 빠졌다는 경고",
+            "text": "그 랜드마크를 하나 이상의 개체에 실제로 기록해야 추정할 수 있습니다."
+          },
+          {
+            "label": "기록된 랜드마크가 너무 적은 개체가 있다는 경고",
+            "text": "좌표가 모두 기록된 랜드마크가 2D는 최소 2개, 3D는 최소 3개 필요합니다. 그 개체에 점을 더 기록하세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "insert_missing_row",
+      "title": "건너뛴 랜드마크 자리에 빈 칸 넣기",
+      "examples": [
+        "중간에 점 하나를 빼먹고 찍었어",
+        "랜드마크 하나를 빠뜨리고 찍었어요",
+        "가운데 랜드마크를 건너뛰었는데 어떻게 끼워 넣어?",
+        "랜드마크 순서가 하나씩 밀렸어요",
+        "중간에 빈 칸을 삽입하고 싶어",
+        "Insert Missing은 어떻게 써?"
+      ],
+      "sources": [
+        {
+          "file": "docs/manual/user_guide.rst",
+          "section": "Missing Landmarks"
+        }
+      ],
+      "text": "건너뛴 자리 바로 다음 점의 행을 선택하세요. 버튼이 [{ui:Insert Missing}]으로 바뀌고, 누르면 선택한 행 앞에 빈 칸이 들어갑니다. 행을 선택하지 않으면 [{ui:Add Missing}] 버튼이 맨 끝에 빈 칸을 추가합니다."
+    },
+    {
+      "id": "estimated_circle",
+      "title": "속이 빈 동그라미의 뜻",
+      "examples": [
+        "빈 동그라미는 뭐야?",
+        "속이 빈 원으로 표시된 점은 내가 찍은 거야?",
+        "찍지 않은 위치에 동그라미가 보여요",
+        "Show Estimated는 무슨 기능이야?"
+      ],
+      "sources": [
+        {
+          "file": "docs/manual/user_guide.rst",
+          "section": "Missing Landmarks"
+        }
+      ],
+      "text": "직접 찍은 점이 아닙니다. 속이 빈 동그라미는 빠진 랜드마크의 추정 위치입니다. [{ui:Show Estimated}] 체크를 끄면 숨길 수 있습니다."
+    },
+    {
+      "id": "pca_without_groups",
+      "title": "그룹 없이 PCA 하기",
+      "examples": [
+        "PCA만 하는데 그룹 변수가 있어야 해?",
+        "그룹 없이 주성분 분석을 할 수 있나요?",
+        "변수를 안 만들었는데 PCA가 돼?",
+        "group 지정 없이 PCA만 돌리고 싶어"
+      ],
+      "sources": [
+        {
+          "file": "docs/manual/troubleshooting.rst",
+          "section": "PCA/CVA/MANOVA Fails"
+        }
+      ],
+      "text": "그룹은 필요 없습니다. 변수가 없는 데이터셋은 PCA만 계산합니다. CVA와 MANOVA에는 그룹 변수가 필요합니다. 어느 분석이든 랜드마크가 있는 개체가 5개 이상 있어야 합니다."
+    },
+    {
+      "id": "tps_missing_sentinel",
+      "title": "파일의 -999 처리",
+      "examples": [
+        "TPS 파일의 -999는 어떻게 되나요?",
+        "좌표에 -999가 들어 있어",
+        "가져오기 할 때 -999를 결측으로 바꾸려면?",
+        "-999 값은 무슨 뜻이야"
+      ],
+      "sources": [
+        {
+          "file": "docs/manual/user_guide.rst",
+          "section": "Importing Landmark Files"
+        }
+      ],
+      "text": "-999는 기록하지 않은 좌표를 나타내는 관례입니다. 가져올 파일에 -999가 있으면 Modan2가 결측 랜드마크로 처리할지 묻습니다. 실제 좌표가 아니라면 결측으로 처리하세요."
+    }
+  ]
+}

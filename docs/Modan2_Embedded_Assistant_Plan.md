@@ -1,6 +1,6 @@
 # Modan2에서 시작하는 오프라인 내장형 도움말 개발 계획
 
-2026-12-22 · 설계안 v0.4 · 첫 대상은 Modan2 데스크톱, 두 번째 후보는 Notavela
+2026-12-22 · 설계안 v0.5 · 첫 대상은 Modan2 데스크톱, 두 번째 후보는 Notavela
 
 ## 1. 첫 데모와 연구 질문
 
@@ -66,22 +66,7 @@
 
 ### 앱과 공통 모듈 사이의 데이터 예시
 
-아래 필드와 명령 이름은 새로 제안한 인터페이스다.
-
-```json
-{
-  "app": "modan2",
-  "scope": "general_analysis",
-  "revision": 42,
-  "diagnostic": {
-    "id": "landmark_count_mismatch",
-    "object_ref": "local:17",
-    "expected": 12,
-    "found": 11
-  },
-  "available_actions": ["open_object"]
-}
-```
+상태 형식과 예시는 [state-format.md](state-format.md)에 정했다. 첫 버전은 가상 데이터로 시험했고, Modan2에는 아직 연결하지 않았다.
 
 - 앱은 기존 검증 과정에서 진단을 한 번 기록한다. 화면의 번역된 경고문을 다시 파싱하거나 매 질문마다 데이터셋 전체에 정렬을 수행하지 않는다.
 - 패널에는 현재 화면, 대상, 데이터 변경 번호만 전달한다. 표본명은 표시 직전에 로컬에서 조회한다. 원본 이미지와 좌표는 모델 입력에서 제외한다.
@@ -100,7 +85,7 @@ AppDocent의 실행 모듈은 대상 앱의 언어에 맞춰 만든다. 앱 사�
 | Modan2 어댑터 | Modan2 저장소 | 진단 수집, PyQt5 질문 패널, 표본 열기, 표시 언어 연결 |
 | 검수 주제 원본 | Modan2 저장소 (예: `docs/docent/`) | 앱 코드·매뉴얼과 같은 커밋에서 버전 관리 |
 
-도움말 묶음 `docent_bundle/`은 `manifest.json`(앱 버전, Modan2 커밋, 파일 해시), `topics.json`(1층), `sections.jsonl`(2층), `terms.json`(UI 명칭·동의어), `tfidf.npz`로 구성한다. C를 채택하면 INT8로 양자화한 `encoder.onnx`와 어휘 파일을 더한다. 모델을 쓰지 않는 A와 B에는 ONNX Runtime이 필요 없으므로, 런타임은 모델을 채택할 때 Modan2 의존성에 넣는다. 글자 정규화와 토큰화 규칙은 언어마다 결과가 달라지기 쉬우므로, 입력과 기대 토큰을 테스트 사례로 묶음 형식에 포함한다.
+도움말 묶음 `docent_bundle/`은 `manifest.json`(앱 버전, Modan2 커밋, 파일 해시), `topics.json`(1층), `sections.jsonl`(2층), `terms.json`(UI 명칭), `synonyms.json`(검색용 동의어), `tfidf.npz`로 구성한다. C를 채택하면 INT8로 양자화한 `encoder.onnx`와 어휘 파일을 더한다. 모델을 쓰지 않는 A와 B에는 ONNX Runtime이 필요 없으므로, 런타임은 모델을 채택할 때 Modan2 의존성에 넣는다. 글자 정규화와 토큰화 규칙은 언어마다 결과가 달라지기 쉬우므로, 입력과 기대 토큰을 테스트 사례로 묶음 형식에 포함한다.
 
 ONNX Runtime 1.32.0의 Python 3.12용 wheel을 확인한 크기는 다음과 같다. 의존 패키지(protobuf, flatbuffers, packaging)는 제외한 값이다.
 
@@ -114,7 +99,7 @@ PyInstaller가 실제로 포함하는 파일은 이보다 적을 수 있으므�
 
 - **진단 기록**: `_validate_dataset_for_general_analysis`가 경고를 띄우기 직전과, 내부 정렬 전 검사가 `ValueError`를 내기 직전에 진단 종류, 값, 호출 경로를 기록한다. 기존 문구와 동작은 바꾸지 않는다.
 - **변경 번호**: Modan2에는 데이터 변경 번호가 없고 `modified_at`은 생성 시각이 기본값일 뿐 수정할 때 갱신하는 코드가 보이지 않는다. 표본 저장·삭제와 데이터셋 전환 때 올라가는 카운터를 새로 둔다.
-- **화면**: Help 메뉴에서 여는 도킹 패널로 시작한다. 경고 창의 “왜 그런가요?” 버튼은 후속 단계다. 현재 경고는 `QMessageBox.warning` 정적 호출이라 버튼을 추가하려면 `show_message`를 고쳐야 한다.
+- **화면**: Help 메뉴에서 여는 도킹 패널로 시작한다. 분석 창은 `exec_()`로 열려 다른 창의 조작을 막으므로, 진단은 분석 창을 닫은 뒤에도 남겨 두고 패널에서 쓴다. 경고 창의 “왜 그런가요?” 버튼은 후속 단계다. 현재 경고는 `QMessageBox.warning` 정적 호출이라 버튼을 추가하려면 `show_message`를 고쳐야 한다.
 - **실행**: 묶음은 패널을 처음 열 때 백그라운드 스레드에서 읽는다. 묶음이 없거나 손상되었으면 매뉴얼 열기로 대신한다.
 
 ### 빌드 과정의 변경

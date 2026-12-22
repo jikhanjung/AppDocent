@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-AppDocent는 앱에 넣는 작은 오프라인 도움말 프레임워크다. 웹 서비스도 독립 실행 앱도 아니며, 현재는 데스크톱 쪽 규칙을 따른다. 첫 대상은 Modan2(PyQt5), 두 번째 후보는 Notavela다. 지금은 **계획 단계**이며 실행 코드와 모델은 없다. 설계 기준은 [docs/Modan2_Embedded_Assistant_Plan.md](docs/Modan2_Embedded_Assistant_Plan.md)다.
+AppDocent는 앱에 넣는 작은 오프라인 도움말 프레임워크다. 웹 서비스도 독립 실행 앱도 아니며, 현재는 데스크톱 쪽 규칙을 따른다. 첫 대상은 Modan2(PyQt5), 두 번째 후보는 Notavela다. 지금은 **초기 시제품**이다. 가상 진단으로 답하는 Python 엔진이 있고, Modan2 연결과 모델은 없다. 설계 기준은 [docs/Modan2_Embedded_Assistant_Plan.md](docs/Modan2_Embedded_Assistant_Plan.md)다.
 
 세션을 시작하면 [HANDOFF.md](HANDOFF.md)와 [TODOs.md](TODOs.md)를 먼저 읽는다.
 
@@ -10,14 +10,25 @@ AppDocent는 앱에 넣는 작은 오프라인 도움말 프레임워크다. 웹
 
 ## 구조
 
-- `docs/`: 설계와 계획. 현재 유효한 내용만 유지한다.
+- `src/appdocent/`: 엔진. `state`(앱 상태), `bundle`(묶음 읽기·검증), `retrieval`(검색), `engine`(답변 결정).
+- `examples/modan2/`: Modan2용 묶음과 개발용 질문. Modan2에 연결할 때 주제 원본은 그쪽 저장소로 옮긴다.
+- `docs/`: 설계와 계획. 현재 유효한 내용만 유지한다. 앱과의 약속은 [docs/state-format.md](docs/state-format.md).
 - `devlog/`: 작업 기록과 결정의 이유. 파일명 규칙과 색인은 [devlog/README.md](devlog/README.md).
 - `HANDOFF.md`: 현재 상태만. 지난 일은 devlog로 옮긴다.
 - `TODOs.md`: 남은 일만. 끝난 항목은 지운다.
 
 ## 환경
 
-Python 3.12, 가상환경은 `~/venv/AppDocent`(저장소 안에 `.venv`를 만들지 않는다). 설치는 `uv pip install`을 쓰고, 명령은 `~/venv/AppDocent/bin/python`으로 실행한다. 아직 의존성과 테스트가 없다. 생기면 여기에 테스트 명령을 적는다.
+Python 3.12, 가상환경은 `~/venv/AppDocent`(저장소 안에 `.venv`를 만들지 않는다). 설치는 `uv pip install`을 쓰고, 명령은 `~/venv/AppDocent/bin/python`으로 실행한다.
+
+```bash
+uv pip install --python ~/venv/AppDocent/bin/python -e '.[dev]'
+~/venv/AppDocent/bin/python -m pytest -q
+uvx ruff==0.15.22 check . && uvx ruff==0.15.22 format --check .
+~/venv/AppDocent/bin/python -m appdocent eval examples/modan2/bundle examples/modan2/dev_questions.json
+# Modan2의 진단 함수로 테스트용 상태를 다시 만든다 (HOME은 반드시 빈 임시 폴더)
+HOME=$(mktemp -d) PYTHONDONTWRITEBYTECODE=1 /home/<user>/venv/Modan2/bin/python examples/modan2/make_states.py ../Modan2
+```
 
 ## 설계에서 지킬 것
 

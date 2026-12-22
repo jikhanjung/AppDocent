@@ -16,6 +16,7 @@
 
 ## 작업 기록
 
+- [jikhanjung 004: 상태 형식 v1과 첫 엔진](20261222_jikhanjung_004_first_engine.md)
 - [jikhanjung 003: 대상 앱별 언어와 ONNX Runtime](20261222_jikhanjung_003_onnx_runtime.md)
 - [jikhanjung 002: 저장소 기본 환경](20261222_jikhanjung_002_repo_setup.md)
 - [jikhanjung 001: 매뉴얼 검색 구조와 Modan2 내장 방식](20261222_jikhanjung_001_manual_rag_and_embedding.md)

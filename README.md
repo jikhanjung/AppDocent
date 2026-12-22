@@ -4,7 +4,16 @@
 
 AppDocent is a proposed framework for building small, offline assistants that explain how to use an application. The host app provides the current screen and any relevant diagnostics. The assistant uses that context to find a verified explanation and offer a useful next step.
 
-**Status** — Planning and experiment design. No runtime or trained model has been released.
+**Status** — Early prototype. A small Python engine answers one demo question from made-up Modan2 diagnostics. It is not connected to Modan2, and no model has been trained.
+
+## Try it
+
+```bash
+pip install -e '.[dev]'
+pytest
+python -m appdocent check examples/modan2/bundle
+python -m appdocent eval examples/modan2/bundle examples/modan2/dev_questions.json
+```
 
 ## First experiment
 
@@ -23,6 +32,7 @@ A specimen with a skipped landmark row needs different guidance from a dataset w
 ## Documentation
 
 - [Modan2 실험 및 개발 계획 (한국어)](docs/Modan2_Embedded_Assistant_Plan.md)
+- [App state format (Korean)](docs/state-format.md)
 - [Development log (Korean)](devlog/README.md)
 - [Current state](HANDOFF.md) and [open items](TODOs.md) (Korean)
 - [Contributor and agent instructions](CLAUDE.md) (Korean)

@@ -1,0 +1,247 @@
+{
+  "modan2_commit": "334f153d5c1644118c9f4cd68d5d465efedc8897",
+  "cases": {
+    "fewer_landmarks": {
+      "names": {
+        "local:1": "A",
+        "local:2": "B",
+        "local:3": "C",
+        "local:4": "D",
+        "local:5": "E"
+      },
+      "state": {
+        "format": 1,
+        "app": "modan2",
+        "ui_lang": "ko",
+        "dataset_ref": "local:3",
+        "revision": 42,
+        "diagnostic": {
+          "id": "landmark_count_mismatch",
+          "source": "general_analysis",
+          "dataset_ref": "local:3",
+          "revision": 42,
+          "values": {
+            "object_ref": "local:2",
+            "reference_ref": "local:1",
+            "expected": 12,
+            "found": 11,
+            "direction": "fewer"
+          }
+        },
+        "actions": [
+          "open_object"
+        ]
+      }
+    },
+    "more_landmarks": {
+      "names": {
+        "local:1": "A",
+        "local:2": "B",
+        "local:3": "C",
+        "local:4": "D",
+        "local:5": "E"
+      },
+      "state": {
+        "format": 1,
+        "app": "modan2",
+        "ui_lang": "ko",
+        "dataset_ref": "local:3",
+        "revision": 42,
+        "diagnostic": {
+          "id": "landmark_count_mismatch",
+          "source": "general_analysis",
+          "dataset_ref": "local:3",
+          "revision": 42,
+          "values": {
+            "object_ref": "local:2",
+            "reference_ref": "local:1",
+            "expected": 12,
+            "found": 13,
+            "direction": "more"
+          }
+        },
+        "actions": [
+          "open_object"
+        ]
+      }
+    },
+    "missing_everywhere": {
+      "names": {
+        "local:1": "A",
+        "local:2": "B",
+        "local:3": "C",
+        "local:4": "D",
+        "local:5": "E"
+      },
+      "state": {
+        "format": 1,
+        "app": "modan2",
+        "ui_lang": "ko",
+        "dataset_ref": "local:3",
+        "revision": 42,
+        "diagnostic": {
+          "id": "unimputable_landmarks",
+          "source": "general_analysis",
+          "dataset_ref": "local:3",
+          "revision": 42,
+          "values": {
+            "landmarks": [
+              7
+            ],
+            "coverage": "whole"
+          }
+        },
+        "actions": [
+          "open_object"
+        ]
+      }
+    },
+    "one_axis_missing_everywhere": {
+      "names": {
+        "local:1": "A",
+        "local:2": "B",
+        "local:3": "C",
+        "local:4": "D",
+        "local:5": "E"
+      },
+      "state": {
+        "format": 1,
+        "app": "modan2",
+        "ui_lang": "ko",
+        "dataset_ref": "local:3",
+        "revision": 42,
+        "diagnostic": {
+          "id": "unimputable_landmarks",
+          "source": "general_analysis",
+          "dataset_ref": "local:3",
+          "revision": 42,
+          "values": {
+            "landmarks": [
+              7
+            ],
+            "coverage": "partial"
+          }
+        },
+        "actions": [
+          "open_object"
+        ]
+      }
+    },
+    "too_few_recorded_3d": {
+      "names": {
+        "local:1": "A",
+        "local:2": "B",
+        "local:3": "C",
+        "local:4": "D",
+        "local:5": "E"
+      },
+      "state": {
+        "format": 1,
+        "app": "modan2",
+        "ui_lang": "ko",
+        "dataset_ref": "local:3",
+        "revision": 42,
+        "diagnostic": {
+          "id": "unfittable_objects",
+          "source": "general_analysis",
+          "dataset_ref": "local:3",
+          "revision": 42,
+          "values": {
+            "object_refs": [
+              "local:3"
+            ],
+            "first_object_ref": "local:3",
+            "recorded": [
+              2
+            ],
+            "required": 3,
+            "dimension": 3,
+            "offenders": "one"
+          }
+        },
+        "actions": [
+          "open_object"
+        ]
+      }
+    },
+    "too_few_recorded_3d_many": {
+      "names": {
+        "local:1": "A",
+        "local:2": "B",
+        "local:3": "C",
+        "local:4": "D",
+        "local:5": "E"
+      },
+      "state": {
+        "format": 1,
+        "app": "modan2",
+        "ui_lang": "ko",
+        "dataset_ref": "local:3",
+        "revision": 42,
+        "diagnostic": {
+          "id": "unfittable_objects",
+          "source": "general_analysis",
+          "dataset_ref": "local:3",
+          "revision": 42,
+          "values": {
+            "object_refs": [
+              "local:3",
+              "local:4"
+            ],
+            "first_object_ref": "local:3",
+            "recorded": [
+              2,
+              2
+            ],
+            "required": 3,
+            "dimension": 3,
+            "offenders": "many"
+          }
+        },
+        "actions": [
+          "open_object"
+        ]
+      }
+    },
+    "two_recorded_2d": {
+      "names": {
+        "local:1": "A",
+        "local:2": "B",
+        "local:3": "C",
+        "local:4": "D",
+        "local:5": "E"
+      },
+      "state": {
+        "format": 1,
+        "app": "modan2",
+        "ui_lang": "ko",
+        "dataset_ref": "local:3",
+        "revision": 42,
+        "diagnostic": null,
+        "actions": [
+          "open_object"
+        ]
+      }
+    },
+    "complete": {
+      "names": {
+        "local:1": "A",
+        "local:2": "B",
+        "local:3": "C",
+        "local:4": "D",
+        "local:5": "E"
+      },
+      "state": {
+        "format": 1,
+        "app": "modan2",
+        "ui_lang": "ko",
+        "dataset_ref": "local:3",
+        "revision": 42,
+        "diagnostic": null,
+        "actions": [
+          "open_object"
+        ]
+      }
+    }
+  }
+}
