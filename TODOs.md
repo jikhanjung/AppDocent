@@ -18,7 +18,8 @@
 
 ## Modan2 연결
 
-- `feature/appdocent-diagnostics` 브랜치의 push와 병합 여부를 정한다. 병합한 뒤 배포하려면 `appdocent` wheel, 의존성, `build.py`를 정해야 한다.
-- 한국어로 설정해도 시작 화면이 영어로 나오는 버그(`MdAppSetup._load_translations`).
+- `feature/appdocent-diagnostics` 브랜치의 병합 여부를 정한다. 병합한 뒤 배포하려면 `appdocent` wheel, 의존성, `build.py`를 정해야 한다.
+- 검수 답변이 설명하는 프로그램 동작을 0.2.3에서 다시 확인하고 `reviewed_commit`을 올린다.
+- 한국어 화면: 개체 표의 열 머리글 번역, 환경설정 "파스텔톤" 버튼의 잘린 글자.
 - Object의 한국어 용어를 정한다. 화면은 "개체", 매뉴얼은 "객체"다.
 - 랜드마크가 기준보다 **많은** 개체에도 "Insert Missing"을 권하는 경고 문구를 고칠지 검토한다. 첫 개체가 틀린 쪽일 수도 있어서, 문구만 나누는 것으로는 부족하다.

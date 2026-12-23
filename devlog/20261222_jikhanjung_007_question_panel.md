@@ -4,7 +4,7 @@
 
 ## Modan2 쪽 결과
 
-브랜치 `feature/appdocent-diagnostics`, 커밋 `f5c2704`. push와 병합은 하지 않았다. 자세한 내용은 Modan2 devlog 298에 있다.
+브랜치 `feature/appdocent-diagnostics`, 커밋 `f5c2704`. push와 병합은 하지 않았다. 자세한 내용은 Modan2 devlog 301에 있다(작성할 때는 298이었고, 0.2.3 위로 옮기며 번호가 바뀌었다).
 
 - Help 메뉴에서 여는 도킹 패널과 "개체 열기" 버튼. 누를 때 데이터셋과 변경 번호를 다시 확인한다.
 - `appdocent`나 묶음이 없으면 메뉴가 생기지 않는다. 의존성, 빌드, CI는 바꾸지 않았다.
