@@ -16,6 +16,7 @@
 
 ## 작업 기록
 
+- [jikhanjung 009: 분석이 거부된 이유를 먼저 답하기](20261223_jikhanjung_009_analysis_refused.md)
 - [jikhanjung 008: Modan2 0.2.3 위로 옮긴 브랜치 확인과 시작 언어 수정](20261223_jikhanjung_008_modan2_023.md)
 - [jikhanjung 007: Modan2 질문 패널과 답변의 영어판](20261222_jikhanjung_007_question_panel.md)
 - [jikhanjung 006: Modan2 진단 기록과 연결 확인](20261222_jikhanjung_006_modan2_diagnostics.md)

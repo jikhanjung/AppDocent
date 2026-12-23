@@ -123,3 +123,27 @@ def test_a_language_without_translations_gets_english(docent):
 
 def test_actions_the_app_does_not_offer_are_left_out(docent):
     assert not ask(docent, "fewer_landmarks", actions=[])[0].actions
+
+
+@pytest.mark.parametrize(
+    "question", ["분석이 왜 안 돼?", "분석이 왜 안 되는지 모르겠어", "PCA가 왜 안 돼", "Why can't I run the analysis?"]
+)
+@pytest.mark.parametrize(
+    ("case", "start"),
+    [
+        ("fewer_landmarks", "랜드마크 개수가 개체마다 달라서 분석을 실행하지 않았습니다. B의 랜드마크 칸은 11개로"),
+        ("more_landmarks", "랜드마크 개수가 개체마다 달라서 분석을 실행하지 않았습니다. B의 랜드마크 칸은 13개로"),
+        ("missing_everywhere", "빠진 랜드마크를 추정할 수 없어서 분석을 실행하지 않았습니다. 랜드마크 7번"),
+    ],
+)
+def test_a_refused_analysis_is_explained_by_its_cause_first(docent, case, start, question):
+    answer, text = ask(docent, case, question)
+    assert (answer.kind, answer.topic) == ("answer", "analysis_refused")
+    assert text.startswith(start)
+
+
+@pytest.mark.parametrize(
+    "question", ["프린터가 안 돼", "CVA가 뭐야?", "PCA 결과를 어떻게 해석해?", "분석은 어떻게 해?"]
+)
+def test_other_questions_are_not_taken_for_a_refused_analysis(docent, question):
+    assert ask(docent, "fewer_landmarks", question)[0].topic != "analysis_refused"

@@ -79,6 +79,8 @@ class Bundle:
                 raise BundleError(f"{where}: a source names a section that is not in the bundle")
             if not topic.get("examples") or not topic.get("sources"):
                 raise BundleError(f"{where}: a topic needs examples and sources")
+            if not all(isinstance(words, list) and words for words in topic.get("needs", [])):
+                raise BundleError(f"{where}: needs must be lists of words")
             self._check_text(where, topic["title"], {})
             if ("text" in topic) == ("cases" in topic):
                 raise BundleError(f"{where}: a topic needs either text or cases")

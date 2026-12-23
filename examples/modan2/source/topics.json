@@ -31,6 +31,217 @@
   },
   "topics": [
     {
+      "id": "analysis_refused",
+      "title": {
+        "ko": "분석이 실행되지 않는 이유",
+        "en": "Why the analysis does not run"
+      },
+      "examples": [
+        "분석이 왜 안 돼?",
+        "분석이 왜 안 되는 거야",
+        "왜 분석이 안 되지?",
+        "분석이 안 돼요",
+        "분석을 할 수가 없어",
+        "분석 실행이 안 되는 이유",
+        "분석이 실패했어",
+        "분석이 거부됐어",
+        "분석할 때 경고가 떠",
+        "PCA가 왜 안 돼?",
+        "CVA가 안 돼요",
+        "Why can't I run the analysis?",
+        "Why does the analysis fail?",
+        "The analysis does not run",
+        "Why was my analysis refused?",
+        "Why does PCA not work?",
+        "분석이 실패한 이유가 뭐야",
+        "분석 실패 이유"
+      ],
+      "needs": [
+        [
+          "분석",
+          "경고",
+          "PCA",
+          "CVA",
+          "MANOVA",
+          "analysis",
+          "warning"
+        ],
+        [
+          "안 돼",
+          "안 되",
+          "안 됨",
+          "안 됩",
+          "못 하",
+          "할 수가 없",
+          "할 수 없",
+          "실패",
+          "거부",
+          "막혀",
+          "막혔",
+          "경고",
+          "오류",
+          "에러",
+          "can't",
+          "cannot",
+          "fail",
+          "refuse",
+          "not run",
+          "not work",
+          "won't",
+          "error",
+          "warning"
+        ]
+      ],
+      "sources": [
+        {
+          "id": "troubleshooting/analysis-errors/pca-cva-manova-fails",
+          "sha": "13da4d2a56c0e01a"
+        },
+        {
+          "id": "user_guide/working-with-objects/missing-landmarks",
+          "sha": "bd5e7dcad038e1ad"
+        },
+        {
+          "id": "user_guide/statistical-analysis/handling-missing-landmarks",
+          "sha": "ca6190c518e019cc"
+        }
+      ],
+      "cases": [
+        {
+          "when": {
+            "diagnostic": "landmark_count_mismatch",
+            "values": {
+              "direction": "fewer"
+            }
+          },
+          "action": {
+            "id": "open_object",
+            "ref": "object_ref"
+          },
+          "text": {
+            "ko": "랜드마크 개수가 개체마다 달라서 분석을 실행하지 않았습니다. {object_ref}의 랜드마크 칸은 {found}개로, 비교 기준인 {reference_ref}의 {expected}개보다 적습니다. 먼저 어디서 순서가 어긋났는지 확인하세요. 중간에 한 점을 건너뛰었다면 바로 다음 점의 행을 선택하고 [{ui:Insert Missing}] 버튼으로 빈 칸을 넣으세요. 개수가 모두 같아지면 다시 분석하세요.",
+            "en": "The analysis did not run because the objects have different numbers of landmarks. {object_ref} has {found} landmark rows, fewer than the {expected} on {reference_ref}, the object it is compared with. First find where the order went wrong. If a landmark was skipped in the middle, select the row of the next landmark and add an empty row with [{ui:Insert Missing}]. Run the analysis again once the counts are the same."
+          }
+        },
+        {
+          "when": {
+            "diagnostic": "landmark_count_mismatch",
+            "values": {
+              "direction": "more"
+            }
+          },
+          "action": {
+            "id": "open_object",
+            "ref": "object_ref"
+          },
+          "text": {
+            "ko": "랜드마크 개수가 개체마다 달라서 분석을 실행하지 않았습니다. {object_ref}의 랜드마크 칸은 {found}개로, 비교 기준인 {reference_ref}의 {expected}개보다 많습니다. Modan2는 랜드마크가 있는 첫 개체를 기준으로 삼으므로 기준 쪽이 틀렸을 수도 있습니다. 두 개체를 비교해서, {object_ref}에 점이 더 찍혔다면 남는 점을 지우고, {reference_ref}에서 점을 건너뛰었다면 {reference_ref} 쪽 그 자리에 [{ui:Insert Missing}] 버튼으로 빈 칸을 넣으세요. 개수가 모두 같아지면 다시 분석하세요.",
+            "en": "The analysis did not run because the objects have different numbers of landmarks. {object_ref} has {found} landmark rows, more than the {expected} on {reference_ref}, the object it is compared with. Modan2 compares with the first object that has landmarks, so the reference itself may be wrong. Compare the two objects. If {object_ref} has an extra landmark, delete it. If a landmark was skipped on {reference_ref}, add an empty row at that position on {reference_ref} with [{ui:Insert Missing}]. Run the analysis again once the counts are the same."
+          }
+        },
+        {
+          "when": {
+            "diagnostic": "unimputable_landmarks",
+            "values": {
+              "coverage": "whole"
+            }
+          },
+          "text": {
+            "ko": "빠진 랜드마크를 추정할 수 없어서 분석을 실행하지 않았습니다. 랜드마크 {landmarks}번을 기록한 개체가 하나도 없어서 위치를 추정할 근거가 없습니다. 그 점을 확인할 수 있는 개체 하나 이상에 실제 좌표를 기록하세요.",
+            "en": "The analysis did not run because missing landmarks could not be estimated. No object records these landmarks, so there is nothing to estimate them from: {landmarks}. Record the actual coordinates on at least one object where they can be seen."
+          }
+        },
+        {
+          "when": {
+            "diagnostic": "unimputable_landmarks",
+            "values": {
+              "coverage": "partial"
+            }
+          },
+          "text": {
+            "ko": "빠진 랜드마크를 추정할 수 없어서 분석을 실행하지 않았습니다. 랜드마크 {landmarks}번에 모든 개체에서 값이 빠진 좌표가 있어 추정할 수 없습니다. 점 전체가 빠진 것은 아닐 수 있으니, 좌표 표에서 비어 있는 칸을 확인하고 하나 이상의 개체에 실제 값을 기록하세요.",
+            "en": "The analysis did not run because missing landmarks could not be estimated. These landmarks have a coordinate that is missing in every object, so they cannot be estimated: {landmarks}. The whole landmark may not be missing. Check the coordinate table for empty cells and record actual values on at least one object."
+          }
+        },
+        {
+          "when": {
+            "diagnostic": "unfittable_objects",
+            "values": {
+              "offenders": "one"
+            }
+          },
+          "action": {
+            "id": "open_object",
+            "ref": "first_object_ref"
+          },
+          "text": {
+            "ko": "빠진 랜드마크를 추정할 수 없어서 분석을 실행하지 않았습니다. {object_refs}에 좌표가 모두 기록된 랜드마크는 {recorded}개입니다. {dimension}D 데이터에서 빠진 점을 추정하려면 개체마다 최소 {required}개가 필요합니다. 확인할 수 있는 점을 더 기록하세요.",
+            "en": "The analysis did not run because missing landmarks could not be estimated. Landmarks recorded with all their coordinates on {object_refs}: {recorded}. Estimating missing landmarks in {dimension}D data takes at least {required} on each object. Record more landmarks where you can see them."
+          }
+        },
+        {
+          "when": {
+            "diagnostic": "unfittable_objects",
+            "values": {
+              "offenders": "many"
+            }
+          },
+          "text": {
+            "ko": "빠진 랜드마크를 추정할 수 없어서 분석을 실행하지 않았습니다. 다음 개체는 좌표가 모두 기록된 랜드마크가 너무 적습니다: {object_refs}. {dimension}D 데이터에서 빠진 점을 추정하려면 개체마다 최소 {required}개가 필요합니다. 각 개체에 확인할 수 있는 점을 더 기록하세요.",
+            "en": "The analysis did not run because missing landmarks could not be estimated. These objects have too few landmarks recorded with all their coordinates: {object_refs}. Estimating missing landmarks in {dimension}D data takes at least {required} on each object. Record more landmarks on each of them where you can see them."
+          }
+        }
+      ],
+      "ask": {
+        "text": {
+          "ko": "지금 확인할 수 있는 진단 정보가 없습니다. 분석할 때 어떤 경고가 나왔나요?",
+          "en": "There is no current diagnostic to go on. Which warning did you see when you ran the analysis?"
+        },
+        "options": [
+          {
+            "label": {
+              "ko": "개체마다 랜드마크 개수가 다르다는 경고",
+              "en": "Objects have different numbers of landmarks"
+            },
+            "text": {
+              "ko": "경고에 나온 개체를 열어 어디서 순서가 어긋났는지 확인하세요. 점을 건너뛴 자리에는 [{ui:Insert Missing}] 버튼으로 빈 칸을 넣습니다.",
+              "en": "Open the object named in the warning and find where the order went wrong. Where a landmark was skipped, add an empty row with [{ui:Insert Missing}]."
+            }
+          },
+          {
+            "label": {
+              "ko": "어떤 랜드마크가 모든 개체에서 빠졌다는 경고",
+              "en": "A landmark is missing in every object"
+            },
+            "text": {
+              "ko": "그 랜드마크를 하나 이상의 개체에 실제로 기록해야 추정할 수 있습니다.",
+              "en": "That landmark can be estimated only after you record it on at least one object."
+            }
+          },
+          {
+            "label": {
+              "ko": "기록된 랜드마크가 너무 적은 개체가 있다는 경고",
+              "en": "An object records too few landmarks"
+            },
+            "text": {
+              "ko": "좌표가 모두 기록된 랜드마크가 2D는 최소 2개, 3D는 최소 3개 필요합니다. 그 개체에 점을 더 기록하세요.",
+              "en": "Each object needs landmarks recorded with all their coordinates: at least 2 in 2D and at least 3 in 3D. Record more landmarks on that object."
+            }
+          },
+          {
+            "label": {
+              "ko": "랜드마크가 있는 개체가 5개보다 적음",
+              "en": "Fewer than 5 objects have landmarks"
+            },
+            "text": {
+              "ko": "어느 분석이든 랜드마크가 있는 개체가 5개 이상 있어야 합니다. 개체를 더 추가하거나 랜드마크를 기록하세요.",
+              "en": "Every analysis needs at least 5 objects with landmarks. Add more objects or record landmarks on them."
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "missing_not_estimated",
       "title": {
         "ko": "빠진 랜드마크가 자동으로 채워지지 않는 이유",

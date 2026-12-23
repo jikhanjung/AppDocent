@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .bundle import PLACEHOLDER, Bundle
-from .retrieval import ExampleIndex, SectionIndex
+from .retrieval import ExampleIndex, SectionIndex, normalize
 from .state import State
 
 # Set on examples/modan2/dev_questions.json, preferring no answer to a wrong one.
@@ -99,7 +99,7 @@ class Docent:
         messages = self.bundle.manifest["messages"]
         lang = state.ui_lang
 
-        ranked = self._examples.rank(question)
+        ranked = [(key, score) for key, score in self._examples.rank(question) if self._may_ask(key, question)]
         manual = self._manual.rank(question)
         needed = max(MIN_SCORE, MIN_TOPIC_TO_SECTION * manual[0][1] if manual else 0.0)
         if not ranked or ranked[0][1] < needed:
@@ -112,6 +112,15 @@ class Docent:
             options = tuple(Option(_in(self._topics[key]["title"], lang), topic=key) for key in near[:3])
             return Answer("clarify", _in(messages["which_topic"], lang), options=options, **where)
         return self.answer_topic(ranked[0][0], state)
+
+    def _may_ask(self, topic_id: str, question: str) -> bool:
+        """Whether the question has a word from each group in the topic's ``needs``, if it has any.
+
+        For a topic whose wording is common to unrelated questions, such as "why does it not work".
+        """
+        text = normalize(question)
+        needs = self._topics[topic_id].get("needs", ())
+        return all(any(normalize(word) in text for word in words) for words in needs)
 
     def answer_topic(self, topic_id: str, state: State | dict[str, Any]) -> Answer:
         """Answer a known topic, such as one the user picked from the options."""

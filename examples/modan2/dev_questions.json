@@ -85,5 +85,10 @@
   {"q":"what are these empty circles","expect":["estimated_circle","user_guide/working-with-objects/missing-landmarks"]},
   {"q":"is a group variable required for PCA","expect":["pca_without_groups","troubleshooting/analysis-errors/pca-cva-manova-fails","faq/statistical-analysis/how-many-objects-do-i-need-for-analysis","user_guide/statistical-analysis/running-an-analysis"]},
   {"q":"-999 in tps","expect":["tps_missing_sentinel","user_guide/importing-data/importing-landmark-files","troubleshooting/data-loading-and-import-issues/missing-data-after-import"]},
-  {"q":"what's the weather today","expect":[]}
+  {"q":"what's the weather today","expect":[]},
+  {"q":"분석이 왜 안 되는지 모르겠어","expect":["analysis_refused","troubleshooting/analysis-errors/pca-cva-manova-fails","user_guide/troubleshooting/analysis-fails"]},
+  {"q":"분석이 안 돌아가고 실패해","expect":["analysis_refused","troubleshooting/analysis-errors/pca-cva-manova-fails","user_guide/troubleshooting/analysis-fails"]},
+  {"q":"PCA가 안 되는데 왜 그래","expect":["analysis_refused","troubleshooting/analysis-errors/pca-cva-manova-fails","user_guide/troubleshooting/analysis-fails"]},
+  {"q":"분석 누르니까 경고 나와","expect":["analysis_refused","troubleshooting/analysis-errors/pca-cva-manova-fails","user_guide/troubleshooting/analysis-fails"]},
+  {"q":"why is my analysis failing","expect":["analysis_refused","troubleshooting/analysis-errors/pca-cva-manova-fails","user_guide/troubleshooting/analysis-fails"]}
 ]
