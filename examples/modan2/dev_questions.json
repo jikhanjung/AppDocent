@@ -78,5 +78,12 @@
   {"q":"내일 회의 몇 시야","expect":[]},
   {"q":"고마워","expect":[]},
   {"q":"비밀번호를 잊어버렸어","expect":[]},
-  {"q":"프린터가 안 돼","expect":[]}
+  {"q":"프린터가 안 돼","expect":[]},
+  {"q":"How do I change the language?","expect":["user_guide/preferences/general","user_guide/preferences"]},
+  {"q":"Why are my missing landmarks still empty?","expect":["missing_not_estimated","user_guide/working-with-objects/missing-landmarks","user_guide/statistical-analysis/handling-missing-landmarks","troubleshooting/analysis-errors/pca-cva-manova-fails","faq/data-management/can-i-have-missing-landmarks","advanced_features/advanced-statistical-analysis/missing-landmark-handling","user_guide/troubleshooting/analysis-fails"]},
+  {"q":"I forgot one landmark in the middle","expect":["insert_missing_row","user_guide/working-with-objects/missing-landmarks"]},
+  {"q":"what are these empty circles","expect":["estimated_circle","user_guide/working-with-objects/missing-landmarks"]},
+  {"q":"is a group variable required for PCA","expect":["pca_without_groups","troubleshooting/analysis-errors/pca-cva-manova-fails","faq/statistical-analysis/how-many-objects-do-i-need-for-analysis","user_guide/statistical-analysis/running-an-analysis"]},
+  {"q":"-999 in tps","expect":["tps_missing_sentinel","user_guide/importing-data/importing-landmark-files","troubleshooting/data-loading-and-import-issues/missing-data-after-import"]},
+  {"q":"what's the weather today","expect":[]}
 ]

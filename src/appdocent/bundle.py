@@ -67,6 +67,8 @@ class Bundle:
     def _validate(self) -> None:
         if self.manifest.get("format") != FORMAT:
             raise BundleError(f"unsupported bundle format {self.manifest.get('format')!r}; expected {FORMAT}")
+        for name in ("unknown", "which_topic", "manual"):
+            self._check_text("manifest", self.manifest["messages"][name], {})
         seen = set()
         for topic in self.topics:
             where = topic["id"]
@@ -77,6 +79,7 @@ class Bundle:
                 raise BundleError(f"{where}: a source names a section that is not in the bundle")
             if not topic.get("examples") or not topic.get("sources"):
                 raise BundleError(f"{where}: a topic needs examples and sources")
+            self._check_text(where, topic["title"], {})
             if ("text" in topic) == ("cases" in topic):
                 raise BundleError(f"{where}: a topic needs either text or cases")
             if "text" in topic:
@@ -99,8 +102,11 @@ class Bundle:
                 self._check_text(where, option["label"], {})
                 self._check_text(where, option["text"], {})
 
-    def _check_text(self, where: str, text: str, fields: dict) -> None:
-        for is_term, name in PLACEHOLDER.findall(text):
+    def _check_text(self, where: str, text: dict[str, str], fields: dict) -> None:
+        # English is what an app language without a translation falls back to.
+        if not isinstance(text, dict) or not text.get("en"):
+            raise BundleError(f"{where}: a text needs one version per language, English included")
+        for is_term, name in PLACEHOLDER.findall("\n".join(text.values())):
             if is_term and name not in self.terms:
                 raise BundleError(f"{where}: unknown UI term {name!r}")
             if not is_term and name not in fields:

@@ -87,17 +87,17 @@ def app(tmp_path):
             "format": 1,
             "app": "demo",
             "manual": {"docs": ["docs/guide.rst"], "lang": "ko", "po": "docs/{doc}.po"},
-            "messages": {"unknown": "모름", "which_topic": "어느 것?", "manual": "매뉴얼"},
+            "messages": {name: {"en": name} for name in ("unknown", "which_topic", "manual")},
         },
         "topics.json": {
             "diagnostics": {},
             "topics": [
                 {
                     "id": "wheel",
-                    "title": "휠",
+                    "title": {"en": "Wheel"},
                     "examples": ["휠이 안 돌아가"],
                     "sources": [{"id": SECTION}],
-                    "text": "휠 답",
+                    "text": {"en": "Wheel answer"},
                 }
             ],
         },

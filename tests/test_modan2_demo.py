@@ -103,9 +103,22 @@ def test_out_of_scope_is_declined(docent, question):
     assert ask(docent, "fewer_landmarks", question)[0].kind == "unknown"
 
 
-def test_ui_names_follow_the_app_language(docent):
-    _, text = ask(docent, "fewer_landmarks", ui_lang="en")
-    assert "[Insert Missing]" in text
+@pytest.mark.parametrize("case", [case for case in CASES if CASES[case]["state"]["diagnostic"]])
+def test_answers_follow_the_app_language(docent, case):
+    answer, text = ask(docent, case, ui_lang="en")
+    assert answer.kind == "answer"
+    assert text.isascii()
+
+
+def test_questions_back_follow_the_app_language(docent):
+    answer, text = ask(docent, "complete", ui_lang="en")
+    assert all(part.isascii() for o in answer.options for part in (text, o.label, o.text))
+    assert "[Insert Missing]" in answer.options[0].text
+    assert ask(docent, "complete", "오늘 날씨 어때?", ui_lang="en")[1].isascii()
+
+
+def test_a_language_without_translations_gets_english(docent):
+    assert ask(docent, "fewer_landmarks", ui_lang="fr")[1] == ask(docent, "fewer_landmarks", ui_lang="en")[1]
 
 
 def test_actions_the_app_does_not_offer_are_left_out(docent):

@@ -97,6 +97,7 @@ class Docent:
             state = State.from_dict(state)
         where = {"dataset_ref": state.dataset_ref, "revision": state.revision}
         messages = self.bundle.manifest["messages"]
+        lang = state.ui_lang
 
         ranked = self._examples.rank(question)
         manual = self._manual.rank(question)
@@ -104,12 +105,12 @@ class Docent:
         if not ranked or ranked[0][1] < needed:
             found = [key for key, score in manual if score >= MIN_SECTION_SCORE]
             if not found:
-                return Answer("unknown", messages["unknown"], **where)
+                return Answer("unknown", _in(messages["unknown"], lang), **where)
             return self.quote_section(found[0], state, related=found[1 : 1 + MAX_RELATED])
         near = [key for key, score in ranked if score >= MIN_SCORE and ranked[0][1] - score < MIN_MARGIN]
         if len(near) > 1:
-            options = tuple(Option(self._topics[key]["title"], topic=key) for key in near[:3])
-            return Answer("clarify", messages["which_topic"], options=options, **where)
+            options = tuple(Option(_in(self._topics[key]["title"], lang), topic=key) for key in near[:3])
+            return Answer("clarify", _in(messages["which_topic"], lang), options=options, **where)
         return self.answer_topic(ranked[0][0], state)
 
     def answer_topic(self, topic_id: str, state: State | dict[str, Any]) -> Answer:
@@ -162,7 +163,7 @@ class Docent:
         )
         return Answer(
             "manual",
-            self.bundle.manifest["messages"]["manual"],
+            _in(self.bundle.manifest["messages"]["manual"], lang),
             section=section_id,
             blocks=blocks,
             options=tuple(Option(self.section_title(key, lang), section=key) for key in related),
@@ -175,11 +176,11 @@ class Docent:
         """The headings down to a section, such as "User Guide > Preferences > General"."""
         return " > ".join(_in(title, lang) for title in self.bundle.sections[section_id]["path"])
 
-    def _terms(self, text: str, state: State) -> str:
+    def _terms(self, text: dict[str, str], state: State) -> str:
         def fill(match) -> str:
             return self.bundle.term(match[2], state.ui_lang) if match[1] else match[0]
 
-        return PLACEHOLDER.sub(fill, text)
+        return PLACEHOLDER.sub(fill, _in(text, state.ui_lang))
 
 
 def _in(text: dict[str, str], lang: str) -> str:

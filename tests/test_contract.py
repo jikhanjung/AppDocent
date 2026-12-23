@@ -46,11 +46,13 @@ def broken(edit):
 @pytest.mark.parametrize(
     "edit",
     [
-        lambda t: t["cases"][0].update(text="{nothing}"),
-        lambda t: t["cases"][0].update(text="{ui:No Such Button}"),
+        lambda t: t["cases"][0].update(text={"en": "{nothing}"}),
+        lambda t: t["cases"][0].update(text={"en": "{ui:No Such Button}"}),
         lambda t: t["cases"][0]["when"].update(diagnostic="nothing"),
         lambda t: t["cases"][0]["when"].update(values={"direction": "sideways"}),
         lambda t: t["cases"][0].update(action={"id": "open_object", "ref": "found"}),
+        lambda t: t["cases"][0].update(text={"ko": "영어 없음"}),
+        lambda t: t["cases"][0]["text"].update(ko="{nothing}"),
         lambda t: t.update(sources=[]),
         lambda t: t.update(id="estimated_circle"),
     ],
